@@ -35,6 +35,7 @@ exporter/awsxrayexporter exporter/awsxray
 exporter/azureblobexporter exporter/azureblob
 exporter/azuredataexplorerexporter exporter/azuredataexplorer
 exporter/azuremonitorexporter exporter/azuremonitor
+exporter/bigqueryexporter exporter/bigquery
 exporter/bmchelixexporter exporter/bmchelix
 exporter/cassandraexporter exporter/cassandra
 exporter/clickhouseexporter exporter/clickhouse

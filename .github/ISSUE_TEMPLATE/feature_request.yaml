@@ -48,6 +48,7 @@ body:
       - exporter/azureblob
       - exporter/azuredataexplorer
       - exporter/azuremonitor
+      - exporter/bigquery
       - exporter/bmchelix
       - exporter/cassandra
       - exporter/clickhouse

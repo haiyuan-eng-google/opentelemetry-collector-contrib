@@ -54,6 +54,7 @@ exporter/awsxrayexporter/                                        @open-telemetry
 exporter/azureblobexporter/                                      @open-telemetry/collector-contrib-approvers @hgaol @MovieStoreGuy
 exporter/azuredataexplorerexporter/                              @open-telemetry/collector-contrib-approvers @Abhimanyu9988 @tanmaya-panda1
 exporter/azuremonitorexporter/                                   @open-telemetry/collector-contrib-approvers @hgaol
+exporter/bigqueryexporter/                                       @open-telemetry/collector-contrib-approvers @haiyuan-eng-google @<sponsor> @schan1031
 exporter/bmchelixexporter/                                       @open-telemetry/collector-contrib-approvers @bertysentry @NassimBtk @MovieStoreGuy
 exporter/cassandraexporter/                                      @open-telemetry/collector-contrib-approvers @atoulme @emreyalvac
 exporter/clickhouseexporter/                                     @open-telemetry/collector-contrib-approvers @Frapschen @SpencerTorres

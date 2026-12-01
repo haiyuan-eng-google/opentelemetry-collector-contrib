@@ -40,6 +40,7 @@ components:
     - exporter/azure_blob
     - exporter/azure_data_explorer
     - exporter/azure_monitor
+    - exporter/bigquery
     - exporter/bmc_helix
     - exporter/cassandra
     - exporter/clickhouse
