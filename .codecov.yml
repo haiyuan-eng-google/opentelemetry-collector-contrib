@@ -145,6 +145,10 @@ component_management:
     name: exporter_azuremonitor
     paths:
     - exporter/azuremonitorexporter/**
+  - component_id: exporter_bigquery
+    name: exporter_bigquery
+    paths:
+    - exporter/bigqueryexporter/**
   - component_id: exporter_bmchelix
     name: exporter_bmchelix
     paths:

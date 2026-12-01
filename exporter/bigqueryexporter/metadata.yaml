@@ -1,0 +1,40 @@
+type: bigquery
+display_name: BigQuery Exporter
+
+status:
+  class: exporter
+  stability:
+    development: [traces, logs, metrics]
+  distributions: []
+  codeowners:
+    active: [haiyuan-eng-google, <sponsor>, schan1031]
+
+sending_queue:
+  support: has_overrides
+  rationale: >-
+    Consumer concurrency matches the in-flight request window of the BigQuery
+    Storage Write API client; more consumers only add export attempts that
+    wait on that window. Batching stays off, which is also the wrapped
+    library's default while the pkg.exporterhelper.queueBatchEnabled feature
+    gate is disabled.
+  overrides:
+    enabled: true
+    num_consumers: 8
+    batch:
+      enabled: false
+
+tests:
+  config:
+    project: my-project
+    dataset: otel
+  # Start needs Google Cloud credentials and a reachable BigQuery API.
+  skip_lifecycle: true
+  # The export path is not part of this component version, so every create
+  # function returns an error on purpose.
+  skip_shutdown: true
+  goleak:
+    ignore:
+      top:
+        # The BigQuery Storage Write API client links opencensus, whose stats
+        # view worker starts at package init and runs for the process lifetime.
+        - "go.opencensus.io/stats/view.(*worker).start"

@@ -1,0 +1,15 @@
+bigquery:
+  project: my-project
+  dataset: otel
+bigquery/customname:
+  project: my-project
+  dataset: otel_custom
+  timeout: 20s
+  traces:
+    table: spans
+  logs:
+    table: logs
+  metrics:
+    table: metrics
+bigquery/missing_dataset:
+  project: my-project
