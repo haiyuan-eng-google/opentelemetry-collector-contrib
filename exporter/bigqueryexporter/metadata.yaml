@@ -29,9 +29,6 @@ tests:
     dataset: otel
   # Start needs Google Cloud credentials and a reachable BigQuery API.
   skip_lifecycle: true
-  # The export path is not part of this component version, so every create
-  # function returns an error on purpose.
-  skip_shutdown: true
   goleak:
     ignore:
       top:

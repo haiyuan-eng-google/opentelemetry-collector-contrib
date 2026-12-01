@@ -1,0 +1,8 @@
+change_type: enhancement
+component: exporter/bigquery
+note: Export traces, logs, and metrics to BigQuery through the Storage Write API.
+issues: [99999]
+subtext: |
+  The exporter wraps the github.com/GoogleCloudPlatform/BQ-OTEL-Exporter v0.2.0
+  library, which defines the configuration, the table schemas, and the export path.
+change_logs: [user]

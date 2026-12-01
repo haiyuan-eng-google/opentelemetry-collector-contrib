@@ -5,7 +5,6 @@ package bigqueryexporter // import "github.com/open-telemetry/opentelemetry-coll
 
 import (
 	"context"
-	"errors"
 
 	bqotel "github.com/GoogleCloudPlatform/BQ-OTEL-Exporter"
 	"go.opentelemetry.io/collector/component"
@@ -13,11 +12,6 @@ import (
 
 	"github.com/open-telemetry/opentelemetry-collector-contrib/exporter/bigqueryexporter/internal/metadata"
 )
-
-// errNotImplemented is what every create function returns until the export
-// path is added. Refusing to build an exporter is deliberate: a skeleton that
-// accepted telemetry and discarded it would lose data without telling anyone.
-var errNotImplemented = errors.New("the bigquery exporter cannot export yet: this component version has no export path")
 
 // NewFactory creates a factory for the BigQuery exporter.
 func NewFactory() exporter.Factory {
@@ -38,14 +32,20 @@ func createDefaultConfig() component.Config {
 	return cfg
 }
 
-func createTracesExporter(context.Context, exporter.Settings, component.Config) (exporter.Traces, error) {
-	return nil, errNotImplemented
+// The create functions delegate to the wrapped library's factory, which owns
+// the export path: the Storage Write API client, the table schema, and the
+// exporterhelper timeout, queue, and retry settings carried by cfg. Both
+// factories use the component type "bigquery", so the settings pass the
+// library factory's component type check unchanged.
+
+func createTracesExporter(ctx context.Context, set exporter.Settings, cfg component.Config) (exporter.Traces, error) {
+	return bqotel.NewFactory().CreateTraces(ctx, set, cfg)
 }
 
-func createLogsExporter(context.Context, exporter.Settings, component.Config) (exporter.Logs, error) {
-	return nil, errNotImplemented
+func createLogsExporter(ctx context.Context, set exporter.Settings, cfg component.Config) (exporter.Logs, error) {
+	return bqotel.NewFactory().CreateLogs(ctx, set, cfg)
 }
 
-func createMetricsExporter(context.Context, exporter.Settings, component.Config) (exporter.Metrics, error) {
-	return nil, errNotImplemented
+func createMetricsExporter(ctx context.Context, set exporter.Settings, cfg component.Config) (exporter.Metrics, error) {
+	return bqotel.NewFactory().CreateMetrics(ctx, set, cfg)
 }
