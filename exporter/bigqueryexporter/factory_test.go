@@ -21,17 +21,24 @@ func TestCreateDefaultConfig(t *testing.T) {
 	assert.Equal(t, metadata.NewDefaultSendingQueueConfig(), cfg.(*Config).QueueSettings)
 }
 
-func TestCreateExportersIsRefused(t *testing.T) {
+// Creating an exporter needs neither credentials nor the network, and an
+// exporter that was created but never started shuts down cleanly.
+func TestCreateExporters(t *testing.T) {
 	factory := NewFactory()
 	cfg := factory.CreateDefaultConfig().(*Config)
 	cfg.Project = "my-project"
 	cfg.Dataset = "otel"
 	set := exportertest.NewNopSettings(metadata.Type)
 
-	_, err := factory.CreateTraces(t.Context(), set, cfg)
-	assert.ErrorIs(t, err, errNotImplemented)
-	_, err = factory.CreateLogs(t.Context(), set, cfg)
-	assert.ErrorIs(t, err, errNotImplemented)
-	_, err = factory.CreateMetrics(t.Context(), set, cfg)
-	assert.ErrorIs(t, err, errNotImplemented)
+	traces, err := factory.CreateTraces(t.Context(), set, cfg)
+	require.NoError(t, err)
+	assert.NoError(t, traces.Shutdown(t.Context()))
+
+	logs, err := factory.CreateLogs(t.Context(), set, cfg)
+	require.NoError(t, err)
+	assert.NoError(t, logs.Shutdown(t.Context()))
+
+	metrics, err := factory.CreateMetrics(t.Context(), set, cfg)
+	require.NoError(t, err)
+	assert.NoError(t, metrics.Shutdown(t.Context()))
 }

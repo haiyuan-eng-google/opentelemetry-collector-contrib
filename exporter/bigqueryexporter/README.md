@@ -22,9 +22,9 @@ This component wraps the
 library, which holds the implementation, the table schema contract, and their
 tests. The configuration is the library's configuration.
 
-> This version of the component registers the factory and the configuration
-> only. Creating an exporter returns an error, so a pipeline that uses it fails
-> at startup instead of discarding telemetry.
+> This component is in development and is not part of any collector
+> distribution yet. To try it, build a collector that includes it with the
+> [OpenTelemetry Collector Builder](https://opentelemetry.io/docs/collector/custom-collector/).
 
 ## Configuration
 
