@@ -25,6 +25,7 @@ components:
         - azure_blob
         - azure_data_explorer
         - azure_monitor
+        - bigquery
         - bmc_helix
         - cassandra
         - clickhouse

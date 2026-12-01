@@ -16,9 +16,9 @@ var (
 )
 
 const (
-	TracesStability  = component.StabilityLevelDevelopment
-	LogsStability    = component.StabilityLevelDevelopment
-	MetricsStability = component.StabilityLevelDevelopment
+	TracesStability  = component.StabilityLevelAlpha
+	LogsStability    = component.StabilityLevelAlpha
+	MetricsStability = component.StabilityLevelAlpha
 )
 
 // NewDefaultSendingQueueConfig returns the sending queue default declared in metadata.yaml.

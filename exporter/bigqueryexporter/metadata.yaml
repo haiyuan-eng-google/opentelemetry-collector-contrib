@@ -4,8 +4,8 @@ display_name: BigQuery Exporter
 status:
   class: exporter
   stability:
-    development: [traces, logs, metrics]
-  distributions: []
+    alpha: [traces, logs, metrics]
+  distributions: [contrib]
   codeowners:
     active: [haiyuan-eng-google, <sponsor>, schan1031]
 

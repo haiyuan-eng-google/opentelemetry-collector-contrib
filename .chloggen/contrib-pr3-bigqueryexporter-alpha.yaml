@@ -1,0 +1,8 @@
+change_type: enhancement
+component: exporter/bigquery
+note: Promote the BigQuery exporter to alpha stability for traces, logs, and metrics.
+issues: [99999]
+subtext: |
+  The component metadata now lists the contrib distribution. The exporter is part
+  of otelcol-contrib once the releases repository adds it to the distribution manifest.
+change_logs: [user]
